@@ -1,0 +1,13 @@
+assert chunk_markdown("") == []
+doc = "# H\n\nalpha beta gamma\n\n| a | b |\n| 1 | 2 |\n\n\ntext here"
+assert "\n".join(chunk_markdown(doc, 7)) == doc
+big = "```\n" + " ".join(["w"] * 100) + "\n```"
+assert chunk_markdown(big, 10) == [big]
+doc4 = "intro words\n\n```\ncode line one\ncode line two\n```\nafter"
+cs4 = chunk_markdown(doc4, 5)
+assert "\n".join(cs4) == doc4 and all(c.count("```") % 2 == 0 for c in cs4), cs4
+doc5 = "aaa bbb ccc ddd\n\n# H\n\nbody text"
+cs5 = chunk_markdown(doc5, 7)
+assert cs5[1] == "# H\n\nbody text" and not cs5[0].rstrip().endswith("# H"), cs5
+doc8 = "# Title\n\n| a | b |\n| c | d |\n| e | f |"
+assert chunk_markdown(doc8, 4) == [doc8], chunk_markdown(doc8, 4)

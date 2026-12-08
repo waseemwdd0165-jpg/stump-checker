@@ -1,0 +1,14 @@
+Context: I develop a local pipeline that sends long Markdown documents to a small LLM with a limited context window, so each document must be cut into chunks first.
+Request: Write one Python 3.11 function, chunk_markdown(text: str, max_tokens: int = 1500) -> list[str], that splits a Markdown document into chunks the model can read without losing structure or text.
+Constraints:
+1) Standard library only, because the pipeline runs offline.
+2) Token count of any string s = math.ceil(len(s.split()) * 1.3).
+3) No chunk may exceed max_tokens. The only exception: a single fenced code block (opened and closed by lines starting with three backticks) or a single Markdown table (consecutive lines starting with |) that is larger than max_tokens by itself becomes its own chunk and is not split.
+4) Never split inside a fenced code block or a table, because a broken block confuses the model.
+5) A heading line (one to six # characters followed by a space) always stays with the next non-blank content, even when blank lines sit between them. No chunk except the last may end with a heading line, or with a heading line followed only by blank lines.
+6) "\n".join(chunks) must reproduce the original text exactly, character for character, so nothing is lost.
+7) Empty input returns [].
+8) If a heading (with or without blank lines after it) comes right before an oversized code block or table, rule 5 wins over rule 3: the heading and those blank lines go into that block's chunk.
+9) Give exactly one implementation. Do not include draft or abandoned versions.
+10) Output: the code (under 80 lines), then 5 assert test cases that together cover rules 3 to 8, then one line per rule explaining how your code satisfies it.
+Input material: none beyond the rules above; the task is self-contained.
